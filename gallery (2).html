@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>D's Café — Gallery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <nav id="main-nav">
+    <a href="index.html" class="nav-logo"><span>D's</span> Café</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="offers.html">Offers</a></li>
+      <li><a href="preorders.html">Pre-Orders</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <p class="page-tag">Life at D's</p>
+      <h1 class="page-title">The <em>Gallery</em></h1>
+      <p class="page-sub">Moments captured between cups — our drinks, food, space, and the people who make it feel like home.</p>
+      <div class="page-line"></div>
+    </div>
+  </div>
+
+  <!-- FILTER CONTROLS -->
+  <div class="gallery-controls reveal">
+    <div class="gallery-filter">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="drinks">Drinks</button>
+      <button class="filter-btn" data-filter="food">Food</button>
+      <button class="filter-btn" data-filter="space">Space</button>
+      <button class="filter-btn" data-filter="moments">Moments</button>
+    </div>
+    <div class="gallery-count" id="gallery-count">12 items</div>
+  </div>
+
+  <!-- MASONRY GRID -->
+  <div class="gallery-grid">
+    <div class="g-item tall" data-cat="drinks" onclick="openLightbox(0)">
+      <div class="g-visual gc-1">
+        <span class="g-emoji">☕</span>
+        <span class="g-label">The Perfect Pour</span>
+        <span class="g-sub">Single origin espresso</span>
+      </div>
+      <div class="g-overlay">
+        <div class="g-caption-wrap">
+          <span class="g-caption">Espresso, 93°C</span>
+          <span class="g-view-btn">View →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-item" data-cat="food" onclick="openLightbox(1)">
+      <div class="g-visual gc-2">
+        <span class="g-emoji">🥐</span>
+        <span class="g-label">Morning Ritual</span>
+      </div>
+      <div class="g-overlay">
+        <div class="g-caption-wrap">
+          <span class="g-caption">Butter Croissant</span>
+          <span class="g-view-btn">View →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-item short" data-cat="space" onclick="openLightbox(2)">
+      <div class="g-visual gc-3">
+        <span class="g-emoji">🪴</span>
+        <span class="g-label">By the Window</span>
+      </div>
+      <div class="g-overlay">
+        <div class="g-caption-wrap">
+          <span class="g-caption">Our corner table</span>
+          <span class="g-view-btn">View →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-item" data-cat="drinks" onclick="openLightbox(3)">
+      <div class="g-visual gc-4">
+        <span class="g-emoji">🌿</span>
+        <span class="g-label">Matcha Honey Latte</span>
+        <span class="g-sub">New on menu</span>
+      </div>
+      <div class="g-overlay">
+        <div class="g-caption-wrap">
+          <span class="g-caption">Ceremonial matcha</span>
+          <span class="g-view-btn">View →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-item tall" data-cat="moments" onclick="openLightbox(4)">
+      <div class="g-visual gc-1">
+        <span class="g-emoji">🎵</span>
+        <span class="g-label">Friday Jazz</span>
+        <span class="g-sub">Every Friday, 7PM</span>
+      </div>
+      <div class="g-overlay">
+        <div class="g-caption-wrap">
+          <span class="g-caption">Live music evenings</span>
+          <span class="g-view-btn">View →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-item" data-cat="food" onclick="openLightbox(5)">
+      <div class="g-visual gc-2">
+        <span class="g-emoji">🍫</span>
+        <span class="g-label">Dark Chocolate Brownie</span>
+      </div>
+      <div class="g-overlay">
+        <div class="g-caption-wrap">
+          <span class="g-caption">Sells out daily</span>
+          <span class="g-view-btn">View →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-item" data-cat="space" onclick="openLightbox(6)">
+      <div class="g-visual gc-3">
+        <span class="g-emoji">📚</span>
+        <span class="g-label">Read &amp; Sip Nook</span>
+      </div>
+      <div class="g-overlay">
+        <div class="g-caption-wrap">
+          <span class="g-caption">Stay a while</span>
+          <span class="g-view-btn">View →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-item short" data-cat="drinks" onclick="openLightbox(7)">
+      <div class="g-visual gc-4">
+        <span class="g-emoji">🧊</span>
+        <span class="g-label">Cardamom Cold Brew</span>
+      </div>
+      <div class="g-overlay">
+        <div class="g-caption-wrap">
+          <span class="g-caption">18-hour steep</span>
+          <span class="g-view-btn">View →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-item" data-cat="food" onclick="openLightbox(8)">
+      <div class="g-visual gc-1">
+        <span class="g-emoji">🥑</span>
+        <span class="g-label">Avocado Toast</span>
+        <span class="g-sub">Sourdough, poached egg</span>
+      </div>
+      <div class="g-overlay">
+        <div class="g-caption-wrap">
+          <span class="g-caption">Weekend favourite</span>
+          <span class="g-view-btn">View →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-item tall" data-cat="space" onclick="openLightbox(9)">
+      <div class="g-visual gc-2">
+        <span class="g-emoji">🕯️</span>
+        <span class="g-label">Evening Ambience</span>
+        <span class="g-sub">Warm, low, yours</span>
+      </div>
+      <div class="g-overlay">
+        <div class="g-caption-wrap">
+          <span class="g-caption">After 5PM</span>
+          <span class="g-view-btn">View →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-item" data-cat="moments" onclick="openLightbox(10)">
+      <div class="g-visual gc-3">
+        <span class="g-emoji">☀️</span>
+        <span class="g-label">Sunday Mornings</span>
+      </div>
+      <div class="g-overlay">
+        <div class="g-caption-wrap">
+          <span class="g-caption">Slow &amp; golden</span>
+          <span class="g-view-btn">View →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-item" data-cat="drinks" onclick="openLightbox(11)">
+      <div class="g-visual gc-4">
+        <span class="g-emoji">🫖</span>
+        <span class="g-label">Pour Over</span>
+        <span class="g-sub">Single origin, filtered</span>
+      </div>
+      <div class="g-overlay">
+        <div class="g-caption-wrap">
+          <span class="g-caption">Clarity in a cup</span>
+          <span class="g-view-btn">View →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" onclick="closeLightbox()">✕ Close</button>
+    <div class="lb-wrap">
+      <span class="lb-tag" id="lb-tag"></span>
+      <span class="lb-emoji" id="lb-emoji"></span>
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-sub" id="lb-sub"></div>
+      <div class="lb-nav">
+        <button onclick="navLightbox(-1)">← Prev</button>
+        <button onclick="navLightbox(1)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo"><span>D's</span> Café</div>
+    <div class="footer-copy">© 2026 D's Café, Coimbatore.</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="offers.html">Offers</a>
+      <a href="preorders.html">Pre-Orders</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>D's Café — About Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--cream:#f5f0e8;--espresso:#1e110a;--deep:#120a05;--caramel:#b87333;--latte:#c9a87c;--fog:#e8e0d5;--muted:rgba(201,168,124,0.45);--border:rgba(184,115,51,0.18);}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--espresso);color:var(--cream);font-family:'Cormorant Garamond',serif;overflow-x:hidden;cursor:none;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.28;pointer-events:none;z-index:9990;}
+    .cur{width:10px;height:10px;background:var(--caramel);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+    .cur-r{width:36px;height:36px;border:1px solid var(--caramel);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:800;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 3rem;background:rgba(18,10,5,0.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+    .logo{font-size:1.6rem;font-weight:300;letter-spacing:.12em;color:var(--latte);text-decoration:none;}
+    .logo span{color:var(--caramel);font-style:italic;font-weight:600;}
+    .nav-links{display:flex;list-style:none;}
+    .nav-links a{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--fog);text-decoration:none;padding:.5rem 1.1rem;position:relative;transition:color .3s;}
+    .nav-links a::after{content:'';position:absolute;bottom:0;left:1.1rem;right:1.1rem;height:1px;background:var(--caramel);transform:scaleX(0);transition:transform .3s;}
+    .nav-links a:hover{color:var(--caramel);}.nav-links a:hover::after{transform:scaleX(1);}
+    .nav-links a.active{color:var(--caramel);}.nav-links a.active::after{transform:scaleX(1);}
+    .hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:.3rem;}
+    .hbg span{display:block;width:24px;height:1px;background:var(--latte);}
+    .ph{padding:9rem 3rem 5rem;position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+    .ph-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(184,115,51,.1) 0%,transparent 60%),linear-gradient(160deg,#1e110a 0%,#0d0703 100%);}
+    .ph-c{position:relative;z-index:2;max-width:900px;}
+    .ptag{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:var(--caramel);margin-bottom:1rem;opacity:0;animation:fu .8s ease .2s forwards;}
+    .ptitle{font-size:clamp(3rem,8vw,7rem);font-weight:300;line-height:.95;letter-spacing:-.02em;opacity:0;animation:fu .9s ease .4s forwards;}
+    .ptitle em{font-style:italic;color:var(--latte);font-weight:600;}
+    .psub{font-size:1.2rem;font-weight:300;color:var(--latte);font-style:italic;margin-top:1.5rem;max-width:550px;line-height:1.7;opacity:0;animation:fu .9s ease .6s forwards;}
+    .pline{width:80px;height:1px;background:var(--caramel);margin-top:2rem;opacity:0;animation:fu .8s ease .8s forwards;}
+    .stag{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:var(--caramel);margin-bottom:1rem;}
+    .stitle{font-size:clamp(2.5rem,4.5vw,4rem);font-weight:300;line-height:1.05;margin-bottom:2rem;}
+    .stitle em{font-style:italic;color:var(--latte);}
+    /* ABOUT GRID */
+    .ag{display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center;max-width:1300px;margin:0 auto;padding:6rem 3rem;}
+    .av{position:relative;height:540px;}
+    .avm{position:absolute;inset:0 70px 70px 0;border:1px solid var(--border);background:rgba(245,240,232,.03);display:grid;place-items:center;}
+    .avi{font-size:6rem;filter:drop-shadow(0 0 40px rgba(184,115,51,.3));}
+    .avc{position:absolute;bottom:0;right:0;width:200px;height:200px;border:1px solid rgba(201,168,124,.25);background:rgba(245,240,232,.02);display:grid;place-items:center;text-align:center;}
+    .avn{font-size:3.8rem;font-weight:300;color:var(--caramel);line-height:1;}
+    .avl{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--latte);margin-top:.3rem;}
+    .at p{font-size:1.15rem;font-weight:300;line-height:1.95;color:var(--fog);margin-bottom:1.6rem;}
+    .at p em{color:var(--latte);font-style:italic;}
+    /* VALUES */
+    .vs{background:linear-gradient(180deg,var(--espresso) 0%,var(--deep) 100%);padding:6rem 3rem;}
+    .vi{max-width:1300px;margin:0 auto;}
+    .vh{text-align:center;margin-bottom:4rem;}
+    .vg{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
+    .vc{padding:3rem 2rem;border:1px solid var(--border);background:rgba(245,240,232,.025);transition:all .4s;text-align:center;}
+    .vc:hover{background:rgba(184,115,51,.09);border-color:rgba(184,115,51,.4);}
+    .vicon{font-size:2.5rem;margin-bottom:1.2rem;display:block;}
+    .vn{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--caramel);margin-bottom:.6rem;}
+    .vd{font-size:1.05rem;color:var(--latte);font-style:italic;line-height:1.6;}
+    /* STATS */
+    .ss{padding:6rem 3rem;border-top:1px solid var(--border);}
+    .si{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
+    .sc{padding:3rem 2rem;border:1px solid var(--border);text-align:center;background:rgba(245,240,232,.02);transition:background .4s;}
+    .sc:hover{background:rgba(184,115,51,.07);}
+    .sn{font-size:3.5rem;font-weight:300;color:var(--caramel);line-height:1;display:block;}
+    .sl{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--latte);margin-top:.5rem;}
+    .sd{font-size:.95rem;color:var(--muted);font-style:italic;margin-top:.3rem;}
+    /* TEAM */
+    .ts{padding:6rem 3rem;background:rgba(245,240,232,.015);}
+    .ti{max-width:1100px;margin:0 auto;}
+    .th{text-align:center;margin-bottom:4rem;}
+    .tg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+    .tc{padding:3rem 2.5rem;border:1px solid var(--border);background:rgba(245,240,232,.02);transition:all .4s;position:relative;overflow:hidden;}
+    .tc::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--caramel);transition:height .5s;}
+    .tc:hover{background:rgba(184,115,51,.07);border-color:rgba(184,115,51,.3);}
+    .tc:hover::before{height:100%;}
+    .te{font-size:2.5rem;margin-bottom:1rem;display:block;}
+    .tn{font-size:1.5rem;font-weight:300;margin-bottom:.3rem;}
+    .tr{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--caramel);margin-bottom:.8rem;}
+    .tb{font-size:1rem;color:var(--latte);font-style:italic;line-height:1.65;}
+    footer{padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid var(--border);}
+    .fl{font-size:1.3rem;font-weight:300;color:var(--latte);letter-spacing:.1em;}
+    .fl span{color:var(--caramel);font-style:italic;font-weight:600;}
+    .fc{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.15em;color:var(--muted);}
+    .flinks{display:flex;gap:1.5rem;}
+    .flinks a{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--latte);text-decoration:none;transition:color .3s;}
+    .flinks a:hover{color:var(--caramel);}
+    .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease;}
+    .rv.in{opacity:1;transform:translateY(0);}
+    @keyframes fu{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+    @media(max-width:1024px){.vg{grid-template-columns:1fr 1fr;}.si{grid-template-columns:1fr 1fr;}.tg{grid-template-columns:1fr 1fr;}}
+    @media(max-width:768px){nav{padding:1.2rem 1.5rem;}.nav-links{display:none;position:fixed;inset:0;top:70px;background:rgba(12,7,4,.98);flex-direction:column;align-items:center;justify-content:center;gap:2rem;}.nav-links.open{display:flex;}.hbg{display:flex;}.ag{grid-template-columns:1fr;gap:3rem;padding:4rem 1.5rem;}.av{height:300px;}.vs,.ss,.ts{padding:4rem 1.5rem;}.ph{padding:8rem 1.5rem 4rem;}.tg{grid-template-columns:1fr;}footer{flex-direction:column;text-align:center;}}
+  </style>
+</head>
+<body>
+<div class="cur" id="cur"></div><div class="cur-r" id="curR"></div>
+<nav>
+  <a href="index.html" class="logo"><span>D's</span> Café</a>
+  <ul class="nav-links" id="nl">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About Us</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="offers.html">Offers</a></li>
+    <li><a href="preorders.html">Pre-Orders</a></li>
+  </ul>
+  <button class="hbg" onclick="document.getElementById('nl').classList.toggle('open')"><span></span><span></span><span></span></button>
+</nav>
+<div class="ph"><div class="ph-bg"></div><div class="ph-c"><p class="ptag">Our Story</p><h1 class="ptitle">More than coffee,<br><em>it's a ritual</em></h1><p class="psub">Born from obsession, built on craft — a sanctuary for those who believe a great cup changes everything.</p><div class="pline"></div></div></div>
+<div class="ag">
+  <div class="av rv"><div class="avm"><span class="avi">☕</span></div><div class="avc"><div class="avn">12<span style="font-size:2rem">+</span></div><div class="avl">Origins<br>Sourced</div></div></div>
+  <div class="rv" style="transition-delay:.15s">
+    <p class="stag">Who We Are</p>
+    <h2 class="stitle">A corner built<br><em>for slowness</em></h2>
+    <p class="at"><p style="font-size:1.15rem;font-weight:300;line-height:1.95;color:var(--fog);margin-bottom:1.6rem;">D's Café was born from a <em style="color:var(--latte);font-style:italic;">simple obsession</em> — the belief that a great cup of coffee can transform the mood of an entire day. What started as a small corner brew bar in Coimbatore has grown into a sanctuary for those who value <em style="color:var(--latte);font-style:italic;">slowness, warmth, and craft</em>.</p>
+    <p style="font-size:1.15rem;font-weight:300;line-height:1.95;color:var(--fog);margin-bottom:1.6rem;">We source single-origin beans from 12+ farms across India, Ethiopia, Colombia, and Guatemala. Roasted in small batches every week with patience, because <em style="color:var(--latte);font-style:italic;">patience is what makes it taste different</em>.</p>
+    <p style="font-size:1.15rem;font-weight:300;line-height:1.95;color:var(--fog);">Every barista here is trained to treat each cup as a tiny ceremony. Come in. Slow down. Let the aroma do the rest.</p>
+  </div>
+</div>
+<section class="vs"><div class="vi"><div class="vh rv"><p class="stag">What We Stand For</p><h2 class="stitle">Our <em>Values</em></h2></div><div class="vg rv" style="transition-delay:.1s"><div class="vc"><span class="vicon">🌱</span><div class="vn">Sustainably Sourced</div><div class="vd">Direct-trade relationships with farmers who share our values.</div></div><div class="vc"><span class="vicon">🔥</span><div class="vn">Small Batch Roasts</div><div class="vd">Roasted fresh weekly in-house. What you taste was made this week.</div></div><div class="vc"><span class="vicon">🤝</span><div class="vn">Community First</div><div class="vd">A space without judgment. Your table is yours for as long as you need.</div></div><div class="vc"><span class="vicon">✨</span><div class="vn">Crafted with Care</div><div class="vd">Every cup, every plate, every detail — made with intention.</div></div></div></div></section>
+<section class="ss"><div class="si rv"><div class="sc"><span class="sn">7+</span><div class="sl">Years in Business</div><div class="sd">Serving Coimbatore since 2018</div></div><div class="sc"><span class="sn">12+</span><div class="sl">Origins Sourced</div><div class="sd">Single-origin farms worldwide</div></div><div class="sc"><span class="sn">50k</span><div class="sl">Cups Brewed</div><div class="sd">And counting, every single day</div></div><div class="sc"><span class="sn">★ 4.9</span><div class="sl">Average Rating</div><div class="sd">Across 2,000+ reviews</div></div></div></section>
+<section class="ts"><div class="ti"><div class="th rv"><p class="stag">The People</p><h2 class="stitle">Meet the <em>Team</em></h2></div><div class="tg rv" style="transition-delay:.1s"><div class="tc"><span class="te">👩‍🍳</span><div class="tn">Divya R.</div><div class="tr">Founder & Head Roaster</div><div class="tb">Started D's Café in 2018 after training in Melbourne. Obsessed with pour-over and the smell of freshly roasted beans at 6am.</div></div><div class="tc"><span class="te">👨‍🍳</span><div class="tn">Karthik S.</div><div class="tr">Head Barista</div><div class="tb">Competition-trained barista with a gentle hand and an eye for latte art that stops people mid-conversation.</div></div><div class="tc"><span class="te">👩‍🍳</span><div class="tn">Meera P.</div><div class="tr">Pastry Chef</div><div class="tb">Trained in French pastry, bakes everything from scratch. Her croissants are the reason some come in at 7am sharp.</div></div></div></div></section>
+<footer><div class="fl"><span>D's</span> Café</div><div class="fc">© 2026 D's Café, Coimbatore.</div><div class="flinks"><a href="index.html">Home</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="offers.html">Offers</a><a href="preorders.html">Pre-Orders</a></div></footer>
+<script>
+  const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function loop(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;cur.style.left=mx+'px';cur.style.top=my+'px';curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop);})();
+  document.querySelectorAll('a,.vc,.tc,.sc').forEach(el=>{el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';curR.style.width='52px';curR.style.height='52px';});el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';curR.style.width='36px';curR.style.height='36px';});});
+  const obs=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in');}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+</body></html>

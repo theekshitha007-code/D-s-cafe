@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>D's Café — Offers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--cream:#f5f0e8;--espresso:#1e110a;--deep:#120a05;--caramel:#b87333;--latte:#c9a87c;--fog:#e8e0d5;--muted:rgba(201,168,124,0.45);--border:rgba(184,115,51,0.18);}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--espresso);color:var(--cream);font-family:'Cormorant Garamond',serif;overflow-x:hidden;cursor:none;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.28;pointer-events:none;z-index:9990;}
+    .cur{width:10px;height:10px;background:var(--caramel);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+    .cur-r{width:36px;height:36px;border:1px solid var(--caramel);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:800;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 3rem;background:rgba(18,10,5,0.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+    .logo{font-size:1.6rem;font-weight:300;letter-spacing:.12em;color:var(--latte);text-decoration:none;}.logo span{color:var(--caramel);font-style:italic;font-weight:600;}
+    .nav-links{display:flex;list-style:none;}.nav-links a{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--fog);text-decoration:none;padding:.5rem 1.1rem;position:relative;transition:color .3s;}
+    .nav-links a::after{content:'';position:absolute;bottom:0;left:1.1rem;right:1.1rem;height:1px;background:var(--caramel);transform:scaleX(0);transition:transform .3s;}
+    .nav-links a:hover,.nav-links a.active{color:var(--caramel);}.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
+    .hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:.3rem;}.hbg span{display:block;width:24px;height:1px;background:var(--latte);}
+    .ph{padding:9rem 3rem 5rem;position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+    .ph-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 85% 30%,rgba(184,115,51,.15) 0%,transparent 60%),linear-gradient(160deg,#1e110a 0%,#0d0703 100%);}
+    .ph-c{position:relative;z-index:2;max-width:900px;}
+    .ptag{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:var(--caramel);margin-bottom:1rem;opacity:0;animation:fu .8s ease .2s forwards;}
+    .ptitle{font-size:clamp(3rem,8vw,7rem);font-weight:300;line-height:.95;opacity:0;animation:fu .9s ease .4s forwards;}
+    .ptitle em{font-style:italic;color:var(--latte);font-weight:600;}
+    .psub{font-size:1.2rem;font-weight:300;color:var(--latte);font-style:italic;margin-top:1.5rem;max-width:550px;line-height:1.7;opacity:0;animation:fu .9s ease .6s forwards;}
+    .pline{width:80px;height:1px;background:var(--caramel);margin-top:2rem;opacity:0;animation:fu .8s ease .8s forwards;}
+    /* COUNTDOWN */
+    .cdb{background:var(--caramel);padding:1.2rem 3rem;display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap;}
+    .cdlbl{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--espresso);}
+    .cdu{display:flex;align-items:center;gap:.8rem;}
+    .cdu-unit{text-align:center;}
+    .cdnum{font-size:2rem;font-weight:600;color:var(--espresso);font-family:'DM Mono',monospace;display:block;line-height:1;min-width:2.5rem;}
+    .cdlb{font-family:'DM Mono',monospace;font-size:.45rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(30,17,10,.7);}
+    .cdsep{font-size:1.5rem;color:rgba(30,17,10,.5);margin-bottom:.3rem;}
+    /* CONTENT */
+    .oc{max-width:1300px;margin:0 auto;padding:5rem 3rem;}
+    .stag{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:var(--caramel);margin-bottom:1rem;}
+    .stitle{font-size:clamp(2rem,4vw,3.2rem);font-weight:300;margin-bottom:2.5rem;}
+    .stitle em{font-style:italic;color:var(--latte);}
+    .fg{display:grid;grid-template-columns:1.2fr 1fr;gap:3px;margin-bottom:3px;}
+    .oh{padding:4rem;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(184,115,51,.2),rgba(18,10,5,.7));border:1px solid rgba(184,115,51,.4);min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;}
+    .oh::before{content:'TODAY ONLY ★';position:absolute;top:2rem;right:2rem;font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.2em;background:var(--caramel);color:var(--espresso);padding:.4rem .9rem;}
+    .ohbg{position:absolute;top:1rem;right:2rem;font-size:9rem;opacity:.18;line-height:1;}
+    .ohtag{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--caramel);margin-bottom:.7rem;}
+    .oht{font-size:2.8rem;font-weight:300;margin-bottom:.5rem;}
+    .ohd{font-size:1.1rem;font-style:italic;color:var(--latte);margin-bottom:1.8rem;}
+    .pr{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;}
+    .pn{font-size:2.5rem;color:var(--caramel);font-weight:300;}
+    .po2{font-size:1.2rem;color:var(--muted);text-decoration:line-through;}
+    .ps{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.15em;background:var(--latte);color:var(--espresso);padding:.25rem .7rem;}
+    .ss2{display:grid;grid-template-rows:1fr 1fr;gap:3px;}
+    .osc{padding:2.5rem;border:1px solid var(--border);background:rgba(245,240,232,.025);transition:all .4s;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;}
+    .osc:hover{background:rgba(184,115,51,.08);border-color:rgba(184,115,51,.35);}
+    .osc::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--caramel);transition:width .5s;}
+    .osc:hover::after{width:100%;}
+    .osce{font-size:2.2rem;margin-bottom:.8rem;display:block;}
+    .osct{font-size:1.6rem;font-weight:300;margin-bottom:.4rem;}
+    .oscd{font-size:1rem;color:var(--latte);font-style:italic;}
+    .oscb{margin-top:1rem;}
+    .oscp{font-size:1.4rem;color:var(--caramel);font-weight:300;}
+    .osco{font-size:.9rem;color:var(--muted);text-decoration:line-through;margin-left:.5rem;}
+    .oscbg{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;display:inline-block;padding:.3rem .8rem;border:1px solid var(--caramel);color:var(--caramel);margin-top:.5rem;}
+    .or{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:3px;}
+    .osm{padding:2.5rem 2rem;border:1px solid var(--border);background:rgba(245,240,232,.02);transition:all .4s;position:relative;}
+    .osm:hover{background:rgba(184,115,51,.07);}
+    .osmb{position:absolute;top:1.5rem;right:1.5rem;width:58px;height:58px;border-radius:50%;background:var(--caramel);display:grid;place-items:center;text-align:center;}
+    .osmb span{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--espresso);line-height:1.2;}
+    .osmt{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--caramel);margin-bottom:.4rem;display:block;}
+    .osmh{font-size:1.4rem;font-weight:300;margin-bottom:.4rem;}
+    .osmd{font-size:.98rem;color:var(--latte);font-style:italic;line-height:1.65;padding-right:4rem;}
+    /* LOYALTY */
+    .ls{padding:5rem 3rem;border-top:1px solid var(--border);background:rgba(245,240,232,.015);}
+    .li{max-width:1300px;margin:0 auto;}
+    .lh{margin-bottom:3rem;}
+    .lg{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
+    .lc{padding:2.5rem 2rem;border:1px solid var(--border);text-align:center;transition:all .4s;background:rgba(245,240,232,.02);}
+    .lc:hover{background:rgba(184,115,51,.08);border-color:rgba(184,115,51,.3);}
+    .lci{font-size:2rem;margin-bottom:.8rem;display:block;}
+    .lcn{font-size:2.5rem;font-weight:300;color:var(--caramel);}
+    .lct{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--latte);margin:.4rem 0;}
+    .lcd{font-size:.95rem;color:var(--muted);font-style:italic;}
+    footer{padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid var(--border);}
+    .fl{font-size:1.3rem;font-weight:300;color:var(--latte);letter-spacing:.1em;}.fl span{color:var(--caramel);font-style:italic;font-weight:600;}
+    .fc{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.15em;color:var(--muted);}
+    .flinks{display:flex;gap:1.5rem;}.flinks a{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--latte);text-decoration:none;transition:color .3s;}.flinks a:hover{color:var(--caramel);}
+    .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease;}.rv.in{opacity:1;transform:translateY(0);}
+    @keyframes fu{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+    @media(max-width:1024px){.fg{grid-template-columns:1fr;}.lg{grid-template-columns:1fr 1fr;}.or{grid-template-columns:1fr 1fr;}}
+    @media(max-width:768px){nav{padding:1.2rem 1.5rem;}.nav-links{display:none;position:fixed;inset:0;top:70px;background:rgba(12,7,4,.98);flex-direction:column;align-items:center;justify-content:center;gap:2rem;}.nav-links.open{display:flex;}.hbg{display:flex;}.oc,.ls{padding:4rem 1.5rem;}.ph{padding:8rem 1.5rem 4rem;}.or{grid-template-columns:1fr;}.cdb{gap:1rem;}footer{flex-direction:column;text-align:center;}}
+  </style>
+</head>
+<body>
+<div class="cur" id="cur"></div><div class="cur-r" id="curR"></div>
+<nav>
+  <a href="index.html" class="logo"><span>D's</span> Café</a>
+  <ul class="nav-links" id="nl">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="offers.html" class="active">Offers</a></li>
+    <li><a href="preorders.html">Pre-Orders</a></li>
+  </ul>
+  <button class="hbg" onclick="document.getElementById('nl').classList.toggle('open')"><span></span><span></span><span></span></button>
+</nav>
+<div class="ph"><div class="ph-bg"></div><div class="ph-c"><p class="ptag">Deals & Discounts</p><h1 class="ptitle">Today's <em>Offers</em></h1><p class="psub">Handpicked deals, changing daily — big on flavour, gentle on the wallet.</p><div class="pline"></div></div></div>
+<div class="cdb"><span class="cdlbl">Offers expire tonight at midnight —</span><div class="cdu"><div class="cdu-unit"><span class="cdnum" id="cdH">00</span><div class="cdlb">Hours</div></div><span class="cdsep">:</span><div class="cdu-unit"><span class="cdnum" id="cdM">00</span><div class="cdlb">Mins</div></div><span class="cdsep">:</span><div class="cdu-unit"><span class="cdnum" id="cdS">00</span><div class="cdlb">Secs</div></div></div></div>
+<div class="oc">
+  <p class="stag rv">Signature Deal</p>
+  <h2 class="stitle rv">Featured <em>Offer</em></h2>
+  <div class="fg rv" style="transition-delay:.1s">
+    <div class="oh"><span class="ohbg">☕</span><div class="ohtag">Best Value</div><h3 class="oht">Buy 2 Get 1 Free</h3><p class="ohd">Any espresso-based drink — mix and match however you like. Valid all day.</p><div class="pr"><span class="pn">₹240</span><span class="po2">₹360</span><span class="ps">SAVE ₹120</span></div></div>
+    <div class="ss2"><div class="osc"><div><span class="osce">🌅</span><div class="osct">Morning Bliss Set</div><div class="oscd">Cappuccino + Butter Croissant before 10am.</div></div><div class="oscb"><span class="oscp">₹220</span><span class="osco">₹310</span><br><span class="oscbg">Mon – Fri Only</span></div></div><div class="osc"><div><span class="osce">🌙</span><div class="osct">Evening Wind-Down</div><div class="oscd">Cold brew + Dark Chocolate Brownie after 5pm.</div></div><div class="oscb"><span class="oscp">₹280</span><span class="osco">₹370</span><br><span class="oscbg">Daily After 5 PM</span></div></div></div>
+  </div>
+  <div class="or rv" style="transition-delay:.15s">
+    <div class="osm"><div class="osmb"><span>15%<br>OFF</span></div><span class="osmt">Loyalty Perk</span><div class="osmh">Birthday Month</div><div class="osmd">15% off everything during your birthday month. Just show us your ID.</div></div>
+    <div class="osm"><div class="osmb"><span>₹50<br>OFF</span></div><span class="osmt">Student Deal</span><div class="osmh">Student Discount</div><div class="osmd">₹50 off on your first order every day with a valid student ID.</div></div>
+    <div class="osm"><div class="osmb"><span>2X<br>PTS</span></div><span class="osmt">Weekend Special</span><div class="osmh">Double Points</div><div class="osmd">Earn double loyalty points on every order placed on weekends.</div></div>
+  </div>
+</div>
+<section class="ls"><div class="li"><div class="lh rv"><p class="stag">Loyalty Programme</p><h2 class="stitle">Earn with every <em>sip</em></h2></div><div class="lg rv" style="transition-delay:.1s"><div class="lc"><span class="lci">☕</span><div class="lcn">1 pt</div><div class="lct">Per ₹10 Spent</div><div class="lcd">Every rupee counts towards your next reward.</div></div><div class="lc"><span class="lci">🎁</span><div class="lcn">100 pts</div><div class="lct">Free Drink</div><div class="lcd">Redeem 100 points for any drink on the menu.</div></div><div class="lc"><span class="lci">⭐</span><div class="lcn">500 pts</div><div class="lct">Gold Member</div><div class="lcd">Unlock exclusive deals, early access, and priority orders.</div></div><div class="lc"><span class="lci">👑</span><div class="lcn">1000 pts</div><div class="lct">Platinum</div><div class="lcd">Free monthly hamper, name on the board, VIP seating.</div></div></div></div></section>
+<footer><div class="fl"><span>D's</span> Café</div><div class="fc">© 2026 D's Café, Coimbatore.</div><div class="flinks"><a href="index.html">Home</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="offers.html">Offers</a><a href="preorders.html">Pre-Orders</a></div></footer>
+<script>
+  function upd(){const n=new Date(),m=new Date();m.setHours(24,0,0,0);const d=m-n;document.getElementById('cdH').textContent=String(Math.floor(d/3600000)).padStart(2,'0');document.getElementById('cdM').textContent=String(Math.floor((d%3600000)/60000)).padStart(2,'0');document.getElementById('cdS').textContent=String(Math.floor((d%60000)/1000)).padStart(2,'0');}
+  upd();setInterval(upd,1000);
+  const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function loop(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;cur.style.left=mx+'px';cur.style.top=my+'px';curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop);})();
+  document.querySelectorAll('a,.osm,.osc,.lc').forEach(el=>{el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';curR.style.width='52px';curR.style.height='52px';});el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';curR.style.width='36px';curR.style.height='36px';});});
+  const obs=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in');}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+</body></html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>D's Café — Gallery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--cream:#f5f0e8;--espresso:#1e110a;--deep:#120a05;--caramel:#b87333;--latte:#c9a87c;--fog:#e8e0d5;--muted:rgba(201,168,124,0.45);--border:rgba(184,115,51,0.18);}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--espresso);color:var(--cream);font-family:'Cormorant Garamond',serif;overflow-x:hidden;cursor:none;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.28;pointer-events:none;z-index:9990;}
+    .cur{width:10px;height:10px;background:var(--caramel);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+    .cur-r{width:36px;height:36px;border:1px solid var(--caramel);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:800;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 3rem;background:rgba(18,10,5,0.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+    .logo{font-size:1.6rem;font-weight:300;letter-spacing:.12em;color:var(--latte);text-decoration:none;}.logo span{color:var(--caramel);font-style:italic;font-weight:600;}
+    .nav-links{display:flex;list-style:none;}.nav-links a{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--fog);text-decoration:none;padding:.5rem 1.1rem;position:relative;transition:color .3s;}
+    .nav-links a::after{content:'';position:absolute;bottom:0;left:1.1rem;right:1.1rem;height:1px;background:var(--caramel);transform:scaleX(0);transition:transform .3s;}
+    .nav-links a:hover,.nav-links a.active{color:var(--caramel);}.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
+    .hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:.3rem;}.hbg span{display:block;width:24px;height:1px;background:var(--latte);}
+    .ph{padding:9rem 3rem 5rem;position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+    .ph-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 90% 40%,rgba(184,115,51,.1) 0%,transparent 60%),linear-gradient(160deg,#1e110a 0%,#0d0703 100%);}
+    .ph-c{position:relative;z-index:2;max-width:900px;}
+    .ptag{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:var(--caramel);margin-bottom:1rem;opacity:0;animation:fu .8s ease .2s forwards;}
+    .ptitle{font-size:clamp(3rem,8vw,7rem);font-weight:300;line-height:.95;opacity:0;animation:fu .9s ease .4s forwards;}
+    .ptitle em{font-style:italic;color:var(--latte);font-weight:600;}
+    .psub{font-size:1.2rem;font-weight:300;color:var(--latte);font-style:italic;margin-top:1.5rem;max-width:550px;line-height:1.7;opacity:0;animation:fu .9s ease .6s forwards;}
+    .pline{width:80px;height:1px;background:var(--caramel);margin-top:2rem;opacity:0;animation:fu .8s ease .8s forwards;}
+    .gctrl{display:flex;justify-content:space-between;align-items:center;padding:3rem 3rem 2rem;flex-wrap:wrap;gap:1rem;}
+    .gfilter{display:flex;gap:.5rem;flex-wrap:wrap;}
+    .fb{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;padding:.6rem 1.5rem;background:none;border:1px solid var(--border);color:var(--latte);cursor:none;transition:all .3s;}
+    .fb.active,.fb:hover{background:var(--caramel);color:var(--espresso);border-color:var(--caramel);}
+    .gcnt{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;color:var(--muted);}
+    .gg{padding:0 3rem 3rem;columns:3;column-gap:3px;}
+    .gi{break-inside:avoid;margin-bottom:3px;position:relative;overflow:hidden;border:1px solid var(--border);cursor:none;transition:opacity .4s;}
+    .gi.hidden{opacity:.1;pointer-events:none;}
+    .gv{width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.8rem;padding:3rem 2rem;background:rgba(245,240,232,.03);transition:transform .6s cubic-bezier(.25,.46,.45,.94);}
+    .gi:hover .gv{transform:scale(1.04);}
+    .ge{font-size:3.5rem;display:block;}
+    .gi.tall .gv{padding:5rem 2rem;}.gi.tall .ge{font-size:5rem;}
+    .gi.short .gv{padding:2rem;}
+    .glbl{font-size:1.2rem;font-weight:300;color:var(--cream);text-align:center;}
+    .gsub{font-size:.9rem;color:var(--latte);font-style:italic;text-align:center;}
+    .gc1{background:linear-gradient(135deg,rgba(184,115,51,.18),rgba(18,10,5,.8));}
+    .gc2{background:linear-gradient(135deg,rgba(201,168,124,.1),rgba(18,10,5,.9));}
+    .gc3{background:linear-gradient(135deg,rgba(184,115,51,.08),rgba(30,17,10,.85));}
+    .gc4{background:linear-gradient(160deg,rgba(201,168,124,.15),rgba(12,7,4,.9));}
+    .gov{position:absolute;inset:0;background:linear-gradient(to top,rgba(18,10,5,.9),transparent 55%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:1.5rem;}
+    .gi:hover .gov{opacity:1;}
+    .gcw{display:flex;justify-content:space-between;align-items:flex-end;width:100%;}
+    .gcap{font-size:1rem;font-weight:300;font-style:italic;color:var(--cream);}
+    .gbtn{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--caramel);}
+    /* LIGHTBOX */
+    .lb{position:fixed;inset:0;z-index:900;background:rgba(8,4,2,.97);backdrop-filter:blur(12px);display:none;place-items:center;padding:2rem;}
+    .lb.open{display:grid;}
+    .lbw{max-width:700px;width:100%;text-align:center;animation:lbi .4s ease;}
+    @keyframes lbi{from{opacity:0;transform:scale(.95);}to{opacity:1;transform:scale(1);}}
+    .lbe{font-size:9rem;display:block;margin-bottom:2rem;filter:drop-shadow(0 0 60px rgba(184,115,51,.4));}
+    .lbt{font-size:3rem;font-weight:300;margin-bottom:.5rem;}
+    .lbs{font-size:1.15rem;color:var(--latte);font-style:italic;line-height:1.7;max-width:500px;margin:0 auto;}
+    .lbtg{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--caramel);margin-bottom:1.5rem;display:block;}
+    .lbcl{position:fixed;top:2rem;right:3rem;background:none;border:1px solid var(--border);color:var(--latte);cursor:none;padding:.5rem 1rem;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.15em;transition:all .3s;}
+    .lbcl:hover{background:var(--caramel);color:var(--espresso);border-color:var(--caramel);}
+    .lbnav{display:flex;justify-content:center;gap:1rem;margin-top:3rem;}
+    .lbnav button{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;padding:.7rem 1.8rem;background:none;border:1px solid var(--border);color:var(--latte);cursor:none;transition:all .3s;}
+    .lbnav button:hover{border-color:var(--caramel);color:var(--caramel);}
+    footer{padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid var(--border);}
+    .fl{font-size:1.3rem;font-weight:300;color:var(--latte);letter-spacing:.1em;}.fl span{color:var(--caramel);font-style:italic;font-weight:600;}
+    .fc{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.15em;color:var(--muted);}
+    .flinks{display:flex;gap:1.5rem;}.flinks a{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--latte);text-decoration:none;transition:color .3s;}.flinks a:hover{color:var(--caramel);}
+    .rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;}.rv.in{opacity:1;transform:translateY(0);}
+    @keyframes fu{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+    @media(max-width:1024px){.gg{columns:2;}}
+    @media(max-width:768px){nav{padding:1.2rem 1.5rem;}.nav-links{display:none;position:fixed;inset:0;top:70px;background:rgba(12,7,4,.98);flex-direction:column;align-items:center;justify-content:center;gap:2rem;}.nav-links.open{display:flex;}.hbg{display:flex;}.gg{columns:1;padding:0 1.5rem 3rem;}.gctrl{padding:2rem 1.5rem 1rem;}.ph{padding:8rem 1.5rem 4rem;}footer{flex-direction:column;text-align:center;}}
+  </style>
+</head>
+<body>
+<div class="cur" id="cur"></div><div class="cur-r" id="curR"></div>
+<nav>
+  <a href="index.html" class="logo"><span>D's</span> Café</a>
+  <ul class="nav-links" id="nl">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+    <li><a href="offers.html">Offers</a></li>
+    <li><a href="preorders.html">Pre-Orders</a></li>
+  </ul>
+  <button class="hbg" onclick="document.getElementById('nl').classList.toggle('open')"><span></span><span></span><span></span></button>
+</nav>
+<div class="ph"><div class="ph-bg"></div><div class="ph-c"><p class="ptag">Life at D's</p><h1 class="ptitle">The <em>Gallery</em></h1><p class="psub">Moments captured between cups — our drinks, food, space, and the people who make it feel like home.</p><div class="pline"></div></div></div>
+<div class="gctrl rv">
+  <div class="gfilter">
+    <button class="fb active" data-f="all">All</button>
+    <button class="fb" data-f="drinks">Drinks</button>
+    <button class="fb" data-f="food">Food</button>
+    <button class="fb" data-f="space">Space</button>
+    <button class="fb" data-f="moments">Moments</button>
+  </div>
+  <div class="gcnt" id="cnt">12 items</div>
+</div>
+<div class="gg" id="gg">
+  <div class="gi tall" data-cat="drinks" onclick="openLb(0)"><div class="gv gc1"><span class="ge">☕</span><span class="glbl">The Perfect Pour</span><span class="gsub">Single origin espresso</span></div><div class="gov"><div class="gcw"><span class="gcap">Espresso, 93°C</span><span class="gbtn">View →</span></div></div></div>
+  <div class="gi" data-cat="food" onclick="openLb(1)"><div class="gv gc2"><span class="ge">🥐</span><span class="glbl">Morning Ritual</span></div><div class="gov"><div class="gcw"><span class="gcap">Butter Croissant</span><span class="gbtn">View →</span></div></div></div>
+  <div class="gi short" data-cat="space" onclick="openLb(2)"><div class="gv gc3"><span class="ge">🪴</span><span class="glbl">By the Window</span></div><div class="gov"><div class="gcw"><span class="gcap">Our corner table</span><span class="gbtn">View →</span></div></div></div>
+  <div class="gi" data-cat="drinks" onclick="openLb(3)"><div class="gv gc4"><span class="ge">🌿</span><span class="glbl">Matcha Honey Latte</span><span class="gsub">New on menu</span></div><div class="gov"><div class="gcw"><span class="gcap">Ceremonial matcha</span><span class="gbtn">View →</span></div></div></div>
+  <div class="gi tall" data-cat="moments" onclick="openLb(4)"><div class="gv gc1"><span class="ge">🎵</span><span class="glbl">Friday Jazz</span><span class="gsub">Every Friday, 7PM</span></div><div class="gov"><div class="gcw"><span class="gcap">Live music evenings</span><span class="gbtn">View →</span></div></div></div>
+  <div class="gi" data-cat="food" onclick="openLb(5)"><div class="gv gc2"><span class="ge">🍫</span><span class="glbl">Dark Chocolate Brownie</span></div><div class="gov"><div class="gcw"><span class="gcap">Sells out daily</span><span class="gbtn">View →</span></div></div></div>
+  <div class="gi" data-cat="space" onclick="openLb(6)"><div class="gv gc3"><span class="ge">📚</span><span class="glbl">Read & Sip Nook</span></div><div class="gov"><div class="gcw"><span class="gcap">Stay a while</span><span class="gbtn">View →</span></div></div></div>
+  <div class="gi short" data-cat="drinks" onclick="openLb(7)"><div class="gv gc4"><span class="ge">🧊</span><span class="glbl">Cardamom Cold Brew</span></div><div class="gov"><div class="gcw"><span class="gcap">18-hour steep</span><span class="gbtn">View →</span></div></div></div>
+  <div class="gi" data-cat="food" onclick="openLb(8)"><div class="gv gc1"><span class="ge">🥑</span><span class="glbl">Avocado Toast</span><span class="gsub">Sourdough, poached egg</span></div><div class="gov"><div class="gcw"><span class="gcap">Weekend favourite</span><span class="gbtn">View →</span></div></div></div>
+  <div class="gi tall" data-cat="space" onclick="openLb(9)"><div class="gv gc2"><span class="ge">🕯️</span><span class="glbl">Evening Ambience</span><span class="gsub">Warm, low, yours</span></div><div class="gov"><div class="gcw"><span class="gcap">After 5PM</span><span class="gbtn">View →</span></div></div></div>
+  <div class="gi" data-cat="moments" onclick="openLb(10)"><div class="gv gc3"><span class="ge">☀️</span><span class="glbl">Sunday Mornings</span></div><div class="gov"><div class="gcw"><span class="gcap">Slow & golden</span><span class="gbtn">View →</span></div></div></div>
+  <div class="gi" data-cat="drinks" onclick="openLb(11)"><div class="gv gc4"><span class="ge">🫖</span><span class="glbl">Pour Over</span><span class="gsub">Single origin, filtered</span></div><div class="gov"><div class="gcw"><span class="gcap">Clarity in a cup</span><span class="gbtn">View →</span></div></div></div>
+</div>
+<div class="lb" id="lb">
+  <button class="lbcl" onclick="closeLb()">✕ Close</button>
+  <div class="lbw"><span class="lbtg" id="lbtg"></span><span class="lbe" id="lbe"></span><div class="lbt" id="lbt"></div><div class="lbs" id="lbs"></div><div class="lbnav"><button onclick="navLb(-1)">← Prev</button><button onclick="navLb(1)">Next →</button></div></div>
+</div>
+<footer><div class="fl"><span>D's</span> Café</div><div class="fc">© 2026 D's Café, Coimbatore.</div><div class="flinks"><a href="index.html">Home</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="offers.html">Offers</a><a href="preorders.html">Pre-Orders</a></div></footer>
+<script>
+  const data=[
+    {cat:'drinks',e:'☕',tag:'Drinks',t:'The Perfect Pour',d:'A ristretto pulled at 9 bars, 93°C. The soul of the bean, nothing else.'},
+    {cat:'food',e:'🥐',tag:'Food',t:'Morning Ritual',d:'Freshly laminated butter croissants — born at 5am, in your hands by 7.'},
+    {cat:'space',e:'🪴',tag:'Space',t:'The Corner Table',d:'Sunlight, plants, the smell of coffee. Our favourite table by the window.'},
+    {cat:'drinks',e:'🌿',tag:'Drinks',t:'Matcha Honey Latte',d:'Ceremonial-grade matcha, oat milk, raw honey. Our newest obsession.'},
+    {cat:'moments',e:'🎵',tag:'Moments',t:'Friday Jazz Nights',d:'Every Friday at 7PM — local artists, low lighting, good coffee.'},
+    {cat:'food',e:'🍫',tag:'Food',t:'Dark Chocolate Brownie',d:'Fudgy, dark chocolate, sea salt. Made in-house. Sold out by noon.'},
+    {cat:'space',e:'📚',tag:'Space',t:'Read & Sip Nook',d:'Books, brews, absolutely no rush. Your table has a standing invitation.'},
+    {cat:'drinks',e:'🧊',tag:'Drinks',t:'Cardamom Cold Brew',d:'18-hour steep, cardamom-infused. Smooth, aromatic, deeply refreshing.'},
+    {cat:'food',e:'🥑',tag:'Food',t:'Avocado Toast',d:'Sourdough, smashed avocado, chilli flakes, a perfectly poached egg.'},
+    {cat:'space',e:'🕯️',tag:'Space',t:'Evening Ambience',d:'After 5PM the lights dim, candles come out. Something quieter begins.'},
+    {cat:'moments',e:'☀️',tag:'Moments',t:'Sunday Mornings',d:'Golden light, slow mornings, the smell of fresh pastry. Sundays at D\'s.'},
+    {cat:'drinks',e:'🫖',tag:'Drinks',t:'Pour Over',d:'Single-origin, filter-brewed slowly for full clarity. For the purists.'}
+  ];
+  let cur2=0,af='all';
+  function vis(){return af==='all'?data.map((_,i)=>i):data.reduce((a,it,i)=>{if(it.cat===af)a.push(i);return a;},[]);}
+  function openLb(i){cur2=i;renderLb();}
+  function renderLb(){const d=data[cur2];document.getElementById('lbe').textContent=d.e;document.getElementById('lbt').textContent=d.t;document.getElementById('lbs').textContent=d.d;document.getElementById('lbtg').textContent=d.tag;document.getElementById('lb').classList.add('open');}
+  function closeLb(){document.getElementById('lb').classList.remove('open');}
+  function navLb(dir){const v=vis();const ci=v.indexOf(cur2);cur2=v[(ci+dir+v.length)%v.length];renderLb();}
+  document.getElementById('lb').addEventListener('click',e=>{if(e.target===document.getElementById('lb'))closeLb();});
+  document.querySelectorAll('.fb').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');af=btn.dataset.f;
+      let c=0;
+      document.querySelectorAll('.gi').forEach(el=>{const show=af==='all'||el.dataset.cat===af;el.classList.toggle('hidden',!show);if(show)c++;});
+      document.getElementById('cnt').textContent=c+' item'+(c!==1?'s':'');
+    });
+  });
+  const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function loop(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;cur.style.left=mx+'px';cur.style.top=my+'px';curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop);})();
+  document.querySelectorAll('a,button,.gi').forEach(el=>{el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';curR.style.width='52px';curR.style.height='52px';});el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';curR.style.width='36px';curR.style.height='36px';});});
+  const obs=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in');}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+</body></html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>D's Café — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--cream:#f5f0e8;--espresso:#1e110a;--deep:#120a05;--caramel:#b87333;--latte:#c9a87c;--fog:#e8e0d5;--muted:rgba(201,168,124,0.45);--border:rgba(184,115,51,0.18);}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--espresso);color:var(--cream);font-family:'Cormorant Garamond',serif;overflow-x:hidden;cursor:none;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.28;pointer-events:none;z-index:9990;}
+    .cur{width:10px;height:10px;background:var(--caramel);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+    .cur-r{width:36px;height:36px;border:1px solid var(--caramel);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:800;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 3rem;background:rgba(18,10,5,0.0);transition:background .5s;}
+    nav.scrolled{background:rgba(18,10,5,0.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+    .logo{font-size:1.6rem;font-weight:300;letter-spacing:.12em;color:var(--latte);text-decoration:none;}
+    .logo span{color:var(--caramel);font-style:italic;font-weight:600;}
+    .nav-links{display:flex;list-style:none;}
+    .nav-links a{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--fog);text-decoration:none;padding:.5rem 1.1rem;position:relative;transition:color .3s;}
+    .nav-links a::after{content:'';position:absolute;bottom:0;left:1.1rem;right:1.1rem;height:1px;background:var(--caramel);transform:scaleX(0);transition:transform .3s;}
+    .nav-links a:hover{color:var(--caramel);}
+    .nav-links a:hover::after{transform:scaleX(1);}
+    .nav-links a.active{color:var(--caramel);}
+    .nav-links a.active::after{transform:scaleX(1);}
+    .hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:.3rem;}
+    .hbg span{display:block;width:24px;height:1px;background:var(--latte);}
+    /* HERO */
+    .hero{min-height:100vh;display:grid;place-items:center;position:relative;overflow:hidden;}
+    .hbg2{position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 60% 35%,rgba(184,115,51,.14) 0%,transparent 60%),radial-gradient(ellipse 50% 80% at 15% 85%,rgba(201,168,124,.09) 0%,transparent 50%),linear-gradient(155deg,#1e110a 0%,#120a05 55%,#0d0703 100%);}
+    .hc{position:relative;z-index:2;text-align:center;max-width:950px;padding:2rem;}
+    .htag{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.38em;text-transform:uppercase;color:var(--caramel);margin-bottom:2.2rem;opacity:0;animation:fu 1s ease .3s forwards;}
+    .htitle{font-size:clamp(4.5rem,13vw,10rem);font-weight:300;line-height:.9;letter-spacing:-.02em;margin-bottom:1.8rem;opacity:0;animation:fu 1s ease .5s forwards;}
+    .htitle em{font-style:italic;color:var(--caramel);font-weight:600;}
+    .hsub{font-size:1.3rem;font-weight:300;font-style:italic;color:var(--latte);letter-spacing:.06em;margin-bottom:3.5rem;opacity:0;animation:fu 1s ease .7s forwards;}
+    .hcta{display:inline-flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fu 1s ease .9s forwards;}
+    .btn{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;padding:1rem 2.8rem;border:1px solid var(--caramel);text-decoration:none;transition:all .4s;display:inline-block;}
+    .btnf{background:var(--caramel);color:var(--espresso);}
+    .btnf:hover{background:transparent;color:var(--caramel);}
+    .btng{color:var(--cream);}
+    .btng:hover{background:rgba(245,240,232,.06);}
+    .badge{position:absolute;right:8%;top:32%;width:120px;height:120px;border:1px solid var(--border);border-radius:50%;display:grid;place-items:center;text-align:center;animation:spin 18s linear infinite,fu 1.2s ease 1.2s both;}
+    .badge-t{font-family:'DM Mono',monospace;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:var(--latte);line-height:1.8;}
+    .badge-n{font-size:1.8rem;color:var(--caramel);display:block;}
+    .steam{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100px;height:150px;}
+    .s{position:absolute;bottom:0;width:3px;border-radius:50px;filter:blur(3px);background:var(--latte);animation:su 5s ease-in-out infinite;}
+    .s1{left:20px;height:90px;animation-delay:0s;opacity:.25;}
+    .s2{left:48px;height:130px;animation-delay:1.2s;opacity:.2;}
+    .s3{left:76px;height:70px;animation-delay:2.5s;opacity:.2;}
+    .scroll-cue{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:0;animation:fu .8s ease 1.6s forwards;}
+    .scroll-cue span{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);}
+    .sc-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--caramel),transparent);animation:pulse 2s ease-in-out infinite;}
+    /* TICKER */
+    .ticker{background:var(--caramel);padding:.85rem 0;overflow:hidden;white-space:nowrap;}
+    .tk{display:inline-block;animation:tk 22s linear infinite;}
+    .tk span{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--espresso);padding:0 3rem;}
+    /* QUICK STRIP */
+    .qs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;max-width:1300px;margin:5rem auto;padding:0 3rem;}
+    .qc{border:1px solid var(--border);padding:2.5rem 2rem;text-decoration:none;transition:all .4s;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:.6rem;background:rgba(245,240,232,.025);}
+    .qc::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--caramel);transition:width .5s;}
+    .qc:hover{background:rgba(184,115,51,.08);border-color:rgba(184,115,51,.4);}
+    .qc:hover::after{width:100%;}
+    .qe{font-size:2.2rem;}
+    .ql{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--caramel);}
+    .qt{font-size:1.5rem;font-weight:300;color:var(--cream);}
+    .qd{font-size:.95rem;color:var(--latte);font-style:italic;}
+    .qa{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--caramel);margin-top:auto;}
+    /* FOOTER */
+    footer{padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid var(--border);}
+    .fl{font-size:1.3rem;font-weight:300;color:var(--latte);letter-spacing:.1em;}
+    .fl span{color:var(--caramel);font-style:italic;font-weight:600;}
+    .fc{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.15em;color:var(--muted);}
+    .flinks{display:flex;gap:1.5rem;}
+    .flinks a{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--latte);text-decoration:none;transition:color .3s;}
+    .flinks a:hover{color:var(--caramel);}
+    @keyframes fu{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+    @keyframes su{0%{transform:translateY(0) scaleX(1);opacity:.3;}60%{transform:translateY(-80px) scaleX(2);opacity:.1;}100%{transform:translateY(-140px) scaleX(.5);opacity:0;}}
+    @keyframes tk{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+    @keyframes pulse{0%,100%{opacity:.5;}50%{opacity:1;}}
+    @media(max-width:768px){nav{padding:1.2rem 1.5rem;}.nav-links{display:none;position:fixed;inset:0;top:70px;background:rgba(12,7,4,.98);flex-direction:column;align-items:center;justify-content:center;gap:2rem;}.nav-links.open{display:flex;}.hbg{display:flex;}.badge{display:none;}.qs{grid-template-columns:1fr 1fr;padding:0 1.5rem;}footer{flex-direction:column;text-align:center;}}
+    @media(max-width:480px){.qs{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+<nav id="nav">
+  <a href="index.html" class="logo"><span>D's</span> Café</a>
+  <ul class="nav-links" id="nl">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="offers.html">Offers</a></li>
+    <li><a href="preorders.html">Pre-Orders</a></li>
+  </ul>
+  <button class="hbg" onclick="document.getElementById('nl').classList.toggle('open')"><span></span><span></span><span></span></button>
+</nav>
+<main class="hero">
+  <div class="hbg2"></div>
+  <div class="steam"><div class="s s1"></div><div class="s s2"></div><div class="s s3"></div></div>
+  <div class="badge"><div><span class="badge-n">★</span><div class="badge-t">Est.<br>2018<br>Coimbatore</div></div></div>
+  <div class="hc">
+    <p class="htag">☕ Artisan Coffee · Slow Mornings · Good Company</p>
+    <h1 class="htitle">Where every<br><em>sip</em> tells<br>a story</h1>
+    <p class="hsub">A quiet corner made for you — and your favourite cup.</p>
+    <div class="hcta">
+      <a href="preorders.html" class="btn btnf">Pre-Order Now</a>
+      <a href="about.html" class="btn btng">Our Story</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><div class="sc-line"></div></div>
+</main>
+<div class="ticker"><div class="tk"><span>☕ Today's Special: Cardamom Cold Brew</span><span>🥐 Fresh Croissants Every Morning at 7 AM</span><span>🌿 New: Matcha Honey Latte</span><span>🎵 Live Jazz Every Friday Evening</span><span>🛍️ Pre-orders Now Open for Weekend Boxes</span><span>☕ Today's Special: Cardamom Cold Brew</span><span>🥐 Fresh Croissants Every Morning at 7 AM</span><span>🌿 New: Matcha Honey Latte</span><span>🎵 Live Jazz Every Friday Evening</span><span>🛍️ Pre-orders Now Open for Weekend Boxes</span></div></div>
+<section style="padding:5rem 3rem 1rem;text-align:center;">
+  <p style="font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:var(--caramel);margin-bottom:.8rem;">Explore</p>
+  <h2 style="font-size:clamp(2.2rem,4vw,3.5rem);font-weight:300;">What we <em style="font-style:italic;color:var(--latte);">offer</em></h2>
+</section>
+<div class="qs">
+  <a href="about.html" class="qc"><span class="qe">🫶</span><span class="ql">Discover</span><div class="qt">About Us</div><div class="qd">Our story, values, and the passion behind every cup.</div><div class="qa">Explore →</div></a>
+  <a href="gallery.html" class="qc"><span class="qe">🖼️</span><span class="ql">Life at D's</span><div class="qt">Gallery</div><div class="qd">Moments, drinks, food, and the café that holds it all.</div><div class="qa">View →</div></a>
+  <a href="offers.html" class="qc"><span class="qe">🏷️</span><span class="ql">Today's Deals</span><div class="qt">Offers</div><div class="qd">Handpicked deals, live countdown, big on flavour.</div><div class="qa">See Deals →</div></a>
+  <a href="preorders.html" class="qc"><span class="qe">📦</span><span class="ql">Reserve Yours</span><div class="qt">Pre-Orders</div><div class="qd">Order ahead, skip the queue, enjoy fresh on arrival.</div><div class="qa">Order Now →</div></a>
+</div>
+<footer>
+  <div class="fl"><span>D's</span> Café</div>
+  <div class="fc">© 2026 D's Café, Coimbatore.</div>
+  <div class="flinks"><a href="index.html">Home</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="offers.html">Offers</a><a href="preorders.html">Pre-Orders</a></div>
+</footer>
+<script>
+  const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function loop(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;cur.style.left=mx+'px';cur.style.top=my+'px';curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop);})();
+  document.querySelectorAll('a,.qc').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';curR.style.width='52px';curR.style.height='52px';});
+    el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';curR.style.width='36px';curR.style.height='36px';});
+  });
+  window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60));
+</script>
+</body>
+</html>

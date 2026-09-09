@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>D's Café — About Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <nav id="main-nav">
+    <a href="index.html" class="nav-logo"><span>D's</span> Café</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="offers.html">Offers</a></li>
+      <li><a href="preorders.html">Pre-Orders</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <p class="page-tag">Our Story</p>
+      <h1 class="page-title">More than coffee,<br><em>it's a ritual</em></h1>
+      <p class="page-sub">Born from obsession, built on craft — a sanctuary for those who believe a great cup changes everything.</p>
+      <div class="page-line"></div>
+    </div>
+  </div>
+
+  <!-- ABOUT GRID -->
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="av-main">
+        <span class="av-main-icon">☕</span>
+      </div>
+      <div class="av-corner">
+        <div>
+          <div class="av-num">12<span style="font-size:2rem">+</span></div>
+          <div class="av-lbl">Origins<br>Sourced</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal" style="transition-delay: 0.15s;">
+      <p class="section-tag">Who We Are</p>
+      <h2 class="section-title">A corner built<br><em>for slowness</em></h2>
+      <p>D's Café was born from a <em>simple obsession</em> — the belief that a great cup of coffee can transform the mood of an entire day. What started as a small corner brew bar in Coimbatore has grown into a sanctuary for those who value <em>slowness, warmth, and craft</em>.</p>
+      <p>We source single-origin beans from 12+ farms across India, Ethiopia, Colombia, and Guatemala. Roasted in small batches every week with patience, because <em>patience is what makes it taste different</em>.</p>
+      <p>Every barista here is trained to treat each cup as a tiny ceremony. Come in. Slow down. Let the aroma do the rest.</p>
+    </div>
+  </div>
+
+  <!-- VALUES -->
+  <section class="values-section">
+    <div class="values-inner">
+      <div class="values-header reveal">
+        <p class="section-tag">What We Stand For</p>
+        <h2 class="section-title">Our <em>Values</em></h2>
+      </div>
+      <div class="values-grid reveal" style="transition-delay: 0.1s;">
+        <div class="v-card">
+          <span class="v-icon">🌱</span>
+          <div class="v-name">Sustainably Sourced</div>
+          <div class="v-desc">Direct-trade relationships with farmers who share our values. No shortcuts.</div>
+        </div>
+        <div class="v-card">
+          <span class="v-icon">🔥</span>
+          <div class="v-name">Small Batch Roasts</div>
+          <div class="v-desc">Roasted fresh weekly in-house. What you taste was made this week.</div>
+        </div>
+        <div class="v-card">
+          <span class="v-icon">🤝</span>
+          <div class="v-name">Community First</div>
+          <div class="v-desc">A space without judgment. Your table is yours for as long as you need.</div>
+        </div>
+        <div class="v-card">
+          <span class="v-icon">✨</span>
+          <div class="v-name">Crafted with Care</div>
+          <div class="v-desc">Every cup, every plate, every detail — made with intention, not automation.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="stats-inner reveal">
+      <div class="stat-card">
+        <span class="stat-num">7+</span>
+        <div class="stat-label">Years in Business</div>
+        <div class="stat-desc">Serving Coimbatore since 2018</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">12+</span>
+        <div class="stat-label">Origins Sourced</div>
+        <div class="stat-desc">Single-origin farms worldwide</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">50k</span>
+        <div class="stat-label">Cups Brewed</div>
+        <div class="stat-desc">And counting, every single day</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">★ 4.9</span>
+        <div class="stat-label">Average Rating</div>
+        <div class="stat-desc">Across 2,000+ reviews</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team-section">
+    <div class="team-inner">
+      <div class="team-header reveal">
+        <p class="section-tag">The People</p>
+        <h2 class="section-title">Meet the <em>Team</em></h2>
+      </div>
+      <div class="team-grid reveal" style="transition-delay: 0.1s;">
+        <div class="team-card">
+          <span class="team-emoji">👩‍🍳</span>
+          <div class="team-name">Divya R.</div>
+          <div class="team-role">Founder & Head Roaster</div>
+          <div class="team-bio">Started D's Café in 2018 after training in Melbourne. Obsessed with pour-over and the smell of freshly roasted beans at 6am.</div>
+        </div>
+        <div class="team-card">
+          <span class="team-emoji">👨‍🍳</span>
+          <div class="team-name">Karthik S.</div>
+          <div class="team-role">Head Barista</div>
+          <div class="team-bio">Competition-trained barista with a gentle hand and an eye for latte art that stops people mid-conversation.</div>
+        </div>
+        <div class="team-card">
+          <span class="team-emoji">👩‍🍳</span>
+          <div class="team-name">Meera P.</div>
+          <div class="team-role">Pastry Chef</div>
+          <div class="team-bio">Trained in French pastry, bakes everything from scratch. Her croissants are the reason some come in at 7am sharp.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo"><span>D's</span> Café</div>
+    <div class="footer-copy">© 2026 D's Café, Coimbatore.</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="offers.html">Offers</a>
+      <a href="preorders.html">Pre-Orders</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

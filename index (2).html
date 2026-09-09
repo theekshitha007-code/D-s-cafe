@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>D's Café — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- NAV -->
+  <nav id="main-nav" class="transparent">
+    <a href="index.html" class="nav-logo"><span>D's</span> Café</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="offers.html">Offers</a></li>
+      <li><a href="preorders.html">Pre-Orders</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <main class="hero">
+    <div class="hero-bg"></div>
+
+    <!-- Steam -->
+    <div class="steam-wrap">
+      <div class="steam s1"></div>
+      <div class="steam s2"></div>
+      <div class="steam s3"></div>
+    </div>
+
+    <!-- Rotating badge -->
+    <div class="hero-badge">
+      <div>
+        <span class="hero-badge-num">★</span>
+        <div class="hero-badge-text">Est.<br>2018<br>Coimbatore</div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-tag">☕ Artisan Coffee · Slow Mornings · Good Company</p>
+      <h1 class="hero-title">Where every<br><em>sip</em> tells<br>a story</h1>
+      <p class="hero-sub">A quiet corner made for you — and your favourite cup.</p>
+      <div class="hero-cta">
+        <a href="preorders.html" class="btn btn-fill">Pre-Order Now</a>
+        <a href="about.html" class="btn btn-ghost">Our Story</a>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </main>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>☕ Today's Special: Cardamom Cold Brew</span>
+      <span>🥐 Fresh Croissants Every Morning at 7 AM</span>
+      <span>🌿 New: Matcha Honey Latte</span>
+      <span>🎵 Live Jazz Every Friday Evening</span>
+      <span>🛍️ Pre-orders Now Open for Weekend Boxes</span>
+      <span>☕ Today's Special: Cardamom Cold Brew</span>
+      <span>🥐 Fresh Croissants Every Morning at 7 AM</span>
+      <span>🌿 New: Matcha Honey Latte</span>
+      <span>🎵 Live Jazz Every Friday Evening</span>
+      <span>🛍️ Pre-orders Now Open for Weekend Boxes</span>
+    </div>
+  </div>
+
+  <!-- EXPLORE SECTION -->
+  <section style="padding: 5rem 3rem 1rem; text-align: center;">
+    <p class="section-tag">Explore</p>
+    <h2 class="section-title">What we <em>offer</em></h2>
+  </section>
+
+  <!-- QUICK STRIP -->
+  <div class="quick-strip">
+    <a href="about.html" class="qs-card">
+      <span class="qs-emoji">🫶</span>
+      <span class="qs-label">Discover</span>
+      <div class="qs-title">About Us</div>
+      <div class="qs-desc">Our story, values, and the passion behind every cup.</div>
+      <div class="qs-arrow">Explore →</div>
+    </a>
+    <a href="gallery.html" class="qs-card">
+      <span class="qs-emoji">🖼️</span>
+      <span class="qs-label">Life at D's</span>
+      <div class="qs-title">Gallery</div>
+      <div class="qs-desc">Moments, drinks, food, and the café that holds it all.</div>
+      <div class="qs-arrow">View →</div>
+    </a>
+    <a href="offers.html" class="qs-card">
+      <span class="qs-emoji">🏷️</span>
+      <span class="qs-label">Today's Deals</span>
+      <div class="qs-title">Offers</div>
+      <div class="qs-desc">Handpicked deals, live countdown, big on flavour.</div>
+      <div class="qs-arrow">See Deals →</div>
+    </a>
+    <a href="preorders.html" class="qs-card">
+      <span class="qs-emoji">📦</span>
+      <span class="qs-label">Reserve Yours</span>
+      <div class="qs-title">Pre-Orders</div>
+      <div class="qs-desc">Order ahead, skip the queue, enjoy fresh on arrival.</div>
+      <div class="qs-arrow">Order Now →</div>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo"><span>D's</span> Café</div>
+    <div class="footer-copy">© 2026 D's Café, Coimbatore.</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="offers.html">Offers</a>
+      <a href="preorders.html">Pre-Orders</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
